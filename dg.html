@@ -215,8 +215,18 @@ html.desk .planwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,
 .tcard{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 12px 14px 20px;cursor:pointer;overflow:hidden}
 .tcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:repeating-linear-gradient(-45deg,var(--warn) 0 8px,var(--ink) 8px 16px)}
 .tcard.dm::before{background:var(--vis)}
-.tcard.chkcard{display:block;width:100%;padding:18px 14px 18px 22px}.tcard.chkcard b{font-size:26px}
-a.tcard{display:block;color:var(--ink);text-decoration:none}.tcard.pc::before{background:var(--vis)}.tcard.pc{grid-column:1/-1}
+/* more tools (same look as the Postcode Database) */
+.mtools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.mtools{grid-template-columns:1fr}}
+.mtool{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;cursor:pointer;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 18px;position:relative;overflow:hidden}
+.mtool::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(-45deg,#F59E0B 0 8px,var(--ink) 8px 16px)}
+.mtool:hover{border-color:#F59E0B;box-shadow:0 10px 26px -14px rgba(245,158,11,.45)}
+.mtool .mti{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);color:#F59E0B}
+.mtool .mti svg{width:22px;height:22px}
+.mtool b{display:block;font:900 20px/1.05 var(--display);letter-spacing:.02em}
+.mtool small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.mtool .mgo{margin-left:auto;font:900 22px var(--display);color:var(--muted)}
+.mtool.pc::before{background:var(--vis)}.mtool.pc .mti{color:var(--vis)}.mtool.pc:hover{border-color:var(--vis);box-shadow:0 10px 26px -14px var(--glow)}
 .tcard b{display:block;font:900 22px/1 var(--display);letter-spacing:.02em}
 .tcard small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 .cx{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;margin-top:8px;border:2px solid var(--line);background:var(--surface)}
@@ -268,15 +278,14 @@ a.tcard{display:block;color:var(--ink);text-decoration:none}.tcard.pc::before{ba
       <div class="combos" id="combos"></div>
       <button class="go" id="start">Open trailer plan</button>
     </div>
-    <h2>DG check</h2>
-    <button class="tcard chkcard" id="goCheck" type="button"><b>Check a load</b><small>Tap the classes going on a trailer to see if they can travel together</small></button>
     <div id="recentWrap" hidden>
       <h2>Recent plans</h2>
       <div class="recent" id="recent"></div>
     </div>
     <h2>More tools</h2>
-    <div class="tools2">
-      <a class="tcard pc" id="goPost" href="index.html"><b>Postcode Database</b><small>Find the bay for a suburb or postcode</small></a>
+    <div class="mtools">
+      <a class="mtool pc" id="goPost" href="index.html"><span class="mti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span><b>Postcode Finder</b><small>Find the bay for a suburb or postcode</small></span><span class="mgo">›</span></a>
+      <button class="mtool" id="goCheck" type="button"><span class="mti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 9l6 6 6-6z"/><path d="M15 9l6 6-6 6-6-6"/></svg></span><span><b>DG check</b><small>Can these classes go on the same trailer?</small></span><span class="mgo">›</span></button>
     </div>
   </section>
 
@@ -316,6 +325,11 @@ a.tcard{display:block;color:var(--ink);text-decoration:none}.tcard.pc::before{ba
     <h2>Result</h2>
     <div id="ckOut"></div>
     <p class="disclaim">Segregation rules apply to placard loads. The consignor’s DG paperwork and the ADG Code are the official word.</p>
+    <h2>More tools</h2>
+    <div class="mtools">
+      <a class="mtool pc" id="goPost2" href="index.html"><span class="mti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span><b>Postcode Finder</b><small>Find the bay for a suburb or postcode</small></span><span class="mgo">›</span></a>
+      <button class="mtool" id="ckPlan" type="button"><span class="mti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 12l10 9 10-9z"/><path d="M12 9v4M12 16h.01"/></svg></span><span><b>DG Trailer Plan</b><small>Mark where the DGs are on your trailer</small></span><span class="mgo">›</span></button>
+    </div>
   </section>
 
   <!-- DAMAGE LOG -->
@@ -751,6 +765,7 @@ $("lgPdf").onclick=async()=>{
 /* ---------- navigation for the new screens ---------- */
 $("goCheck").onclick=()=>{drawCheck();show("vCheck")};
 $("ckBack").onclick=()=>show("vStart");
+$("ckPlan").onclick=()=>show("vStart");
 $("ckClr").onclick=()=>{ckSel=new Set();drawCheck()};
 /* damage report: email preview (demo, sending not set up yet) */
 function emailPreview(e,done){

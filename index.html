@@ -303,11 +303,11 @@ html.welc body{overflow:hidden}
 .wq{margin:0 0 20px;color:var(--muted);font-size:17px}
 .wcards{display:grid;gap:12px}
 .wcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 16px;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s,border-color .2s;animation:wup .45s cubic-bezier(.2,.8,.3,1) backwards}
-.wcard:nth-child(2){animation-delay:.08s}
+.wcard:nth-child(2){animation-delay:.08s}.wcard:nth-child(3){animation-delay:.16s}
 @keyframes wup{from{opacity:0;transform:translateY(14px)}}
 .wcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px}
-#wPost::before{background:var(--vis)}#wDG::before{background:repeating-linear-gradient(-45deg,#F59E0B 0 8px,var(--ink) 8px 16px)}
-#wPost:hover{border-color:var(--vis);box-shadow:0 12px 30px -14px var(--glow)}#wDG:hover{border-color:#F59E0B;box-shadow:0 12px 30px -14px rgba(245,158,11,.45)}
+#wPost::before{background:var(--vis)}#wChk::before,#wDG::before{background:repeating-linear-gradient(-45deg,#F59E0B 0 8px,var(--ink) 8px 16px)}
+#wPost:hover{border-color:var(--vis);box-shadow:0 12px 30px -14px var(--glow)}#wChk:hover,#wDG:hover{border-color:#F59E0B;box-shadow:0 12px 30px -14px rgba(245,158,11,.45)}
 .wcard:active{transform:scale(.985)}
 .wart{display:none;color:var(--ink)}
 .wic{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--sign)}
@@ -316,8 +316,8 @@ html.welc body{overflow:hidden}
 .wgo{flex:none;font:900 34px/1 var(--display);color:var(--muted);transition:transform .2s}.wcard:hover .wgo{transform:translateX(3px);color:var(--ink)}
 .wfoot{margin:22px 0 0;text-align:center;font-size:12px;color:var(--muted)}
 @media (min-width:760px){
-  .win{width:min(760px,100%)}
-  .wcards{grid-template-columns:1fr 1fr;gap:16px}
+  .win{width:min(1080px,100%)}
+  .wcards{grid-template-columns:repeat(3,1fr);gap:16px}
   .wcard{flex-direction:column;align-items:flex-start;gap:10px;padding:18px 20px 22px}
   .wart{display:block;width:100%;background:var(--bg);border-radius:12px;padding:14px 10px 6px;margin-bottom:6px}
   .wart svg{display:block;width:100%;height:120px}
@@ -389,6 +389,10 @@ html.gated body>*:not(.gate){visibility:hidden}
         <span class="wart" aria-hidden="true"><svg viewBox="0 0 160 110"><rect x="10" y="30" width="22" height="44" rx="6" fill="currentColor" opacity=".9"/><rect x="14" y="36" width="12" height="10" rx="2" fill="#00C1DE" opacity=".7"/><path d="M36 26h50v34H36z" fill="none" stroke="#00C1DE" stroke-width="3"/><path d="M86 26h64v52H86z" fill="none" stroke="#00C1DE" stroke-width="3"/><rect x="84" y="24" width="4" height="56" fill="currentColor"/><rect x="88" y="50" width="62" height="3" fill="#E5282A"/><g transform="translate(103 26) rotate(45 11 11)"><rect width="22" height="22" rx="2" fill="#E31E24" stroke="#111" stroke-width="1.5"/></g><rect x="108" y="33" width="10" height="9" rx="1.5" fill="#fff"/><text x="113" y="40.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="7" fill="#111">3</text><circle cx="18" cy="80" r="6" fill="currentColor"/><circle cx="122" cy="84" r="6" fill="currentColor"/><circle cx="138" cy="84" r="6" fill="currentColor"/></svg></span>
         <span class="wic dg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 12l10 9 10-9z"/><path d="M12 9v4M12 16h.01"/></svg></span>
         <span class="wt"><b>DG Trailer Plan</b><small>Mark where the DGs are on your trailer</small></span><span class="wgo">›</span></a>
+      <a class="wcard" id="wChk" href="dg.html#check">
+        <span class="wart" aria-hidden="true"><svg viewBox="0 0 160 110"><g transform="translate(22 20) rotate(45 20 20)"><rect width="40" height="40" rx="3" fill="#E31E24" stroke="#111" stroke-width="2"/><rect y="20" width="40" height="20" fill="#E31E24"/></g><rect x="32" y="40" width="20" height="14" rx="2" fill="#fff"/><text x="42" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11" fill="#111">3</text><text x="80" y="54" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="22" fill="currentColor" opacity=".7">+</text><g transform="translate(98 20) rotate(45 20 20)"><rect width="40" height="40" rx="3" fill="#FFD200" stroke="#111" stroke-width="2"/></g><rect x="106" y="40" width="28" height="14" rx="2" fill="#fff"/><text x="120" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11" fill="#111">5.1</text><rect x="50" y="80" width="60" height="22" rx="11" fill="#E5281F"/><path d="M73 86l14 10M87 86 73 96" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span class="wic dg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 9l6 6 6-6z"/><path d="M15 9l6 6-6 6-6-6"/></svg></span>
+        <span class="wt"><b>DG Check</b><small>Can these classes go on the same trailer?</small></span><span class="wgo">›</span></a>
     </div>
     <p class="wfoot">XFM Depot Tools · Logged in on this device</p>
   </div>
