@@ -343,6 +343,17 @@ html.gated body>*:not(.gate){visibility:hidden}
 #gateGo{width:100%;border:0;border-radius:12px;background:var(--vis);color:var(--vis-ink);font:800 18px var(--body);padding:15px;cursor:pointer;margin-top:4px}
 #gateGo:disabled{opacity:.6}
 .gbox small{display:block;text-align:center;color:var(--muted);margin-top:12px;font-size:13px}
+/* more tools */
+.mtools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.mtools{grid-template-columns:1fr}}
+.mtool{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 18px;position:relative;overflow:hidden}
+.mtool::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(-45deg,#F59E0B 0 8px,var(--ink) 8px 16px)}
+.mtool:hover{border-color:#F59E0B;box-shadow:0 10px 26px -14px rgba(245,158,11,.45)}
+.mtool .mti{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);color:#F59E0B}
+.mtool .mti svg{width:22px;height:22px}
+.mtool b{display:block;font:900 20px/1.05 var(--display);letter-spacing:.02em}
+.mtool small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.mtool .go{margin-left:auto;font:900 22px var(--display);color:var(--muted)}
 /* north / regional section results */
 .slhead.sec{background:#0D1012;color:#00C1DE}
 .badge.secb{font-size:20px;padding:12px 8px;min-width:64px;background:#0D1012}
@@ -454,6 +465,12 @@ html.gated body>*:not(.gate){visibility:hidden}
   </div>
   <p class="legend" id="legend">Tap a door to see which suburbs load there.</p>
   <div class="baylist" id="baylist"></div>
+
+  <h2>More tools</h2>
+  <div class="mtools">
+    <a class="mtool" href="dg.html"><span class="mti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 12l10 9 10-9z"/><path d="M12 9v4M12 16h.01"/></svg></span><span><b>DG Trailer Plan</b><small>Mark where the DGs are on your trailer</small></span><span class="go">›</span></a>
+    <a class="mtool" href="dg.html#check"><span class="mti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 9l6 6 6-6z"/><path d="M15 9l6 6-6 6-6-6"/></svg></span><span><b>DG check</b><small>Can these classes go on the same trailer?</small></span><span class="go">›</span></a>
+  </div>
 
   <button class="kioskbtn" id="kioskBtn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked for shared use</button>
   <p class="foot">XFM Brisbane QLD depot. 185 suburbs across 30 bays, plus north and regional postcodes. <span class="kb">Press <kbd>/</kbd> to search.</span></p>

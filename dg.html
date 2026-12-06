@@ -208,6 +208,41 @@ html.desk .planwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,
   .plist th{font:800 12px var(--cond);text-transform:uppercase;border-bottom:2px solid #000}
   .pfoot{margin-top:6mm;font-size:10px;color:#333}
 }
+/* ---- test features: DG check + damage log ---- */
+.testtag{display:inline-block;vertical-align:middle;font:800 11px/1 var(--cond);letter-spacing:.14em;background:var(--warn);color:#1A1200;border-radius:6px;padding:4px 7px 3px;margin-left:6px}
+.testnote{background:rgba(245,158,11,.14);border:1px solid var(--warn);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35;margin:4px 0 12px}
+.tools2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tcard{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 12px 14px 20px;cursor:pointer;overflow:hidden}
+.tcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:repeating-linear-gradient(-45deg,var(--warn) 0 8px,var(--ink) 8px 16px)}
+.tcard.dm::before{background:var(--vis)}
+.tcard.chkcard{display:block;width:100%;padding:18px 14px 18px 22px}.tcard.chkcard b{font-size:26px}
+a.tcard{display:block;color:var(--ink);text-decoration:none}.tcard.pc::before{background:var(--vis)}.tcard.pc{grid-column:1/-1}
+.tcard b{display:block;font:900 22px/1 var(--display);letter-spacing:.02em}
+.tcard small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.cx{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;margin-top:8px;border:2px solid var(--line);background:var(--surface)}
+.cx.no{border-color:var(--bad);background:rgba(194,65,12,.1)}
+.cx.chk{border-color:var(--warn);background:rgba(245,158,11,.12)}
+.cx.ok{border-color:var(--ok);background:rgba(31,157,85,.1)}
+.cx b{display:block;font:800 16px/1.15 var(--cond);text-transform:uppercase}
+.cx.no b{color:var(--bad)}
+.cx small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.35}
+.pair{flex:none;display:flex;align-items:center;gap:2px}.pair i{font-style:normal;font-weight:900;color:var(--muted)}
+.pkwarn{margin-bottom:10px}
+.big2{width:100%;margin-top:12px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:13px;font-weight:700;cursor:pointer}
+.in{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;font-size:17px}
+#lgCon{font:800 22px var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.rsn{display:flex;flex-wrap:wrap;gap:8px}.rsn .sd{flex:1 1 28%}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer;display:block}
+.th{position:relative}.th button{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:900;cursor:pointer;line-height:1}
+.addph{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:2px dashed var(--muted);border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;color:var(--muted)}
+.lg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}
+.lgh{display:flex;align-items:center;gap:8px}.lgh b{font:800 20px/1.1 var(--cond);letter-spacing:.04em;flex:1;min-width:0;overflow-wrap:anywhere}
+.rtag{flex:none;font:800 12px var(--cond);letter-spacing:.1em;text-transform:uppercase;background:var(--sign);color:var(--warn);border-radius:6px;padding:4px 8px}
+.lgdel{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-weight:900;cursor:pointer}
+.lg small{color:var(--muted);font-size:13px}.lg p{margin:6px 0 0;font-size:15px}
+.lgtools{display:flex;gap:8px;align-items:center}.lgtools .sides{flex:1}
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:16px}.viewer img{max-width:100%;max-height:90vh;border-radius:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -233,9 +268,15 @@ html.desk .planwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,
       <div class="combos" id="combos"></div>
       <button class="go" id="start">Open trailer plan</button>
     </div>
+    <h2>DG check</h2>
+    <button class="tcard chkcard" id="goCheck" type="button"><b>Check a load</b><small>Tap the classes going on a trailer to see if they can travel together</small></button>
     <div id="recentWrap" hidden>
       <h2>Recent plans</h2>
       <div class="recent" id="recent"></div>
+    </div>
+    <h2>More tools</h2>
+    <div class="tools2">
+      <a class="tcard pc" id="goPost" href="index.html"><b>Postcode Database</b><small>Find the bay for a suburb or postcode</small></a>
     </div>
   </section>
 
@@ -256,18 +297,61 @@ html.desk .planwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,
         <h2>Where the DGs are</h2>
         <div class="sum" id="sum"></div>
         <p class="disclaim">Memory aid for loading only. Your DG paperwork is the official record. Always check it before you close up.</p>
+        <h2>DG check</h2>
+        <div id="cmp"></div>
+        <p class="disclaim">From the ADG 7.7 vehicle segregation chart. The DG paperwork is the official word.</p>
       </div>
     </div>
+  </section>
+
+  <!-- DG CHECK -->
+  <section id="vCheck" hidden>
+    <div class="planbar">
+      <button class="back" id="ckBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="ptitle"><b>DG check</b><small>Tap every class going on the trailer</small></div>
+      <button class="pbtn" id="ckClr" type="button">Clear</button>
+    </div>
+    <div class="testnote"><b>ADG 7.7 vehicle chart loaded</b> (same as the one at work). Circled numbers on the chart show as “Check” with the exception explained. Food can’t go with any DGs.</div>
+    <div class="classes" id="ckClasses"></div>
+    <h2>Result</h2>
+    <div id="ckOut"></div>
+    <p class="disclaim">Segregation rules apply to placard loads. The consignor’s DG paperwork and the ADG Code are the official word.</p>
+  </section>
+
+  <!-- DAMAGE LOG -->
+  <section id="vLog" hidden>
+    <div class="planbar">
+      <button class="back" id="lgBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="ptitle"><b>Damage report</b><small>Emailed to the office as a PDF</small></div>
+      <button class="pbtn" id="lgPdf" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>PDF</button>
+    </div>
+    <div class="card sign">
+      <label class="f" for="lgCon" id="lgConL">Consignment number</label>
+      <input class="in" id="lgCon" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Con number">
+      <label class="f">What’s wrong</label>
+      <div class="rsn" id="lgRsn"></div>
+      <label class="f">Photos (up to 3)</label>
+      <div class="thumbs" id="lgThumbs"></div>
+      <label class="addph" id="lgAdd"><input type="file" id="lgFile" accept="image/*" hidden>+ Add photo</label>
+      <select id="lgTr" hidden></select>
+      <label class="f" for="lgNote">Note (optional)</label>
+      <input class="in" id="lgNote" placeholder="e.g. tyne hole in carton, 2 of 6 missing">
+      <p class="note" id="lgMsg"></p>
+      <button class="go" id="lgSave" type="button">Email to office</button>
+    </div>
+    <h2 hidden>Logged</h2>
+    <div class="lgtools" hidden><div class="sides" id="lgF"><button class="sd" data-f="today" type="button">Today</button><button class="sd" data-f="all" type="button">All</button></div><button class="pbtn" id="lgCopy" type="button">Copy</button></div>
+    <div id="lgList" hidden></div>
+    <p class="disclaim">Nothing is kept on this phone. The report goes to the office as a PDF.</p>
   </section>
 </div>
 <div class="printarea" id="printArea"></div>
 
 <script>
-/* same XFM login as the Postcode Database: no saved access code on this device = go to the login page */
-try{if(!localStorage.getItem("bf-access"))location.replace("index.html")}catch(e){}
-
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* same XFM login as the Postcode Database: no saved access code on this device = go to the login page */
+try{if(!localStorage.getItem("bf-access"))location.replace("index.html")}catch(e){}
 const DESTS=[["NTH","North (North QLD)"],["SYD","Sydney"],["EJS","Sydney · EJS"],["MEL","Melbourne"],["ADL","Adelaide"],["PER","Perth"],["DRW","Darwin"],["HBA","Hobart"],["CBR","Canberra"]];
 /* set-ups: key, name, sub-label, trailers front to back */
 const COMBOS=[["A","A trailer","",["A"]],["B","B trailer","",["B"]],["AB","A + B","B-double",["A","B"]],["AA","A + A","",["A","A"]],["AAB","A + A + B","Triple",["A","A","B"]],["FA","Flat A","No drop, no mezz",["FA"]],["FB","Flat B","No drop, no mezz",["FB"]],["FAB","Flat A + B","Flat B-double",["FA","FB"]]];
@@ -306,7 +390,8 @@ const DG=[
  ["4.3","Dangerous when wet",["DANGEROUS","WHEN WET"],"#1F5FC1","#1F5FC1","#FFFFFF","flame","#FFF","4"],
  ["5.1","Oxidising agent",["OXIDIZING","AGENT"],"#FFD200","#FFD200","#111111","ring","#111","5.1"],
  ["7","Radioactive",["RADIOACTIVE"],"#FFD200","#FFFFFF","#111111","trefoil","#111","7"],
- ["9","Miscellaneous",["MISCELLANEOUS"],"bstripes","#FFFFFF","#111111","","","9"]
+ ["9","Miscellaneous",["MISCELLANEOUS"],"bstripes","#FFFFFF","#111111","","","9"],
+ ["FOOD","Food or food packaging",["FOOD"],"#FFFFFF","#FFFFFF","#111111","","",""]
 ];
 /* most common at the depot first, in this order; the rest go under "Other classes" */
 const ORDER=["2.1","8","2.2","9A","3"];
@@ -446,7 +531,7 @@ function drawPlan(){
   $("rig").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const ti=+b.dataset.rm,t=p.trailers[ti];const go=()=>{p.trailers.splice(ti,1);p.at=Date.now();save();drawPlan()};if(Object.keys(t.slots).length)confirmBox(`Remove the ${TNAME[t.type]}? Its DG marks will be lost.`,go);else go()});
   $("addtr").querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{p.trailers.push(newTrailer(b.dataset.add));p.at=Date.now();save();drawPlan()});
   $("edLay").onclick=()=>{editLayout=!editLayout;drawPlan()};
-  drawSum();
+  drawSum();drawCompat();
 }
 function listDGs(p){const out=[];p.trailers.forEach((t,ti)=>{Object.entries(t.slots).forEach(([k,s])=>{const [z,l,c]=k.split("-").map(Number);out.push({ti,t,z,l,c,k,s})})});out.sort((a,b)=>a.ti-b.ti||a.z-b.z||a.c-b.c||a.l-b.l);return out}
 function where(x,p){const n=spotName(x.t,x.k);return {big:`${tLabel(x.t,x.ti,p)} · ${n.zone}`,small:`${n.lev}, spot ${n.col} from front${x.s.side?` · ${x.s.side}`:""}`}}
@@ -473,7 +558,12 @@ function openPick(ti,key){
   const close=()=>w.remove();
   w.onclick=e=>{if(e.target===w)close()};
   w.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-  w.querySelectorAll(".cl").forEach(b=>b.onclick=()=>{cls=b.dataset.c;w.querySelectorAll(".cl").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cls))});
+  const others=[...new Set(Object.entries(t.slots).filter(([k])=>k!==key).map(([,s])=>s.cls))];
+  const pkWarn=()=>{let el=w.querySelector(".pkwarn");if(!el){el=document.createElement("div");el.className="pkwarn";w.querySelector(".sub").after(el)}
+    const hits=cls?others.map(o=>[o,clash(cls,o)]).filter(x=>x[1]):[];
+    el.innerHTML=hits.map(([o,r])=>`<div class="cx ${r[0]}"><span class="pair">${sign(cls,30,true)}<i>+</i>${sign(o,30,true)}</span><span><b>${r[0]==="no"?"Clashes with a DG on this trailer":"Check: may clash on this trailer"}</b><small>${esc(r[1])}</small></span></div>`).join("")};
+  pkWarn();
+  w.querySelectorAll(".cl").forEach(b=>b.onclick=()=>{cls=b.dataset.c;w.querySelectorAll(".cl").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cls));pkWarn()});
   w.querySelectorAll(".sd").forEach(b=>b.onclick=()=>{side=side===b.dataset.sd?"":b.dataset.sd;w.querySelectorAll(".sd").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sd===side))});
   if(w.querySelector("#pkNo"))w.querySelector("#pkNo").onclick=close;
   if(w.querySelector("#pkClr"))w.querySelector("#pkClr").onclick=()=>{delete t.slots[key];p.at=Date.now();save();close();drawPlan()};
@@ -531,9 +621,164 @@ $("pdf").onclick=async()=>{
   b.disabled=false;b.innerHTML=lbl;
 };
 
+/* ---------- DG compatibility: ADG 7.7 vehicle segregation chart (the one at work) ----------
+   no  = don't load together on the same vehicle
+   chk = may clash, check paperwork / SDS / ADG chart */
+/* x = do not load with · a number = see that exception note on the chart */
+const ADGX={"2.1":"4.1 4.2 4.3 5.1 5.2 7","2.2":"4.2 5.2","2.3":"3 4.2 5.1 5.2","3":"4.2 5.1 5.2 7","4.1":"4.2 5.1 5.2 7","4.2":"5.1 5.2 7","4.3":"5.1 5.2 7 8","5.1":"5.2 7 8","5.2":"7 8","7":"8"};
+const ADGN={"2.1|2.2":3,"2.1|3":2,"2.2|2.3":4,"3|6":6,"5.1|6":5,"5.1|9":5,"5.2|6":5,"5.2|9":5,"6|8":66};
+const ADGTXT={
+ 1:"Explosives can’t be loaded with any other DGs (except as the Explosives Code allows, or Division 1.4S).",
+ 2:"Only incompatible if both are in tanks or containers over 500 L each (IBCs, bulk). Normal packages are OK.",
+ 3:"Only if the 2.2 gas also has a 5.1 oxidiser sub-risk (e.g. oxygen), unless it’s all in cylinders or pressure drums of 500 L or less.",
+ 4:"Only if the 2.2 gas also has a 5.1 oxidiser sub-risk (e.g. oxygen), unless it’s all in cylinders or pressure drums of 500 L or less.",
+ 5:"Only if the class 6 or 9 goods are fire-risk substances. Check the SDS for a flame symbol.",
+ 6:"Only specific goods clash (ADG Table 9.2): class 6 must not go with nitromethane (class 3). Check the UN numbers.",
+ 66:"Only specific goods clash (ADG Table 9.2): cyanides (6) must not go with acids (8). Check the UN numbers."};
+function clash(a,b){
+  if(!a||!b||a===b)return null;
+  const n=c=>c==="9A"?"9":c==="6.1"||c==="6.2"?"6":c,A=n(a),B=n(b);
+  if(A===B)return null;
+  if(A==="FOOD"||B==="FOOD")return ["no","Food and food packaging can’t be loaded with dangerous goods."];
+  if(A==="1"||B==="1")return ["no",ADGTXT[1]];
+  if(A==="DG"||B==="DG")return ["chk","Mixed DG placard. Check the paperwork for the actual classes."];
+  if((ADGX[A]||"").split(" ").includes(B)||(ADGX[B]||"").split(" ").includes(A))return ["no",`ADG chart: do not load on the same vehicle.${A==="7"||B==="7"?" Radioactive goods also follow their own Code of Practice.":""}`];
+  const k=ADGN[A+"|"+B]||ADGN[B+"|"+A];
+  return k?["chk",ADGTXT[k]]:null;
+}
+function pairs(c){const out=[];for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){const r=clash(c[i],c[j]);if(r)out.push([c[i],c[j],r])}return out}
+function cmpRow(r){return `<div class="cx ${r.lvl}"><span class="pair">${sign(r.a,36,true)}<i>+</i>${sign(r.b,36,true)}</span><span><b>${r.lvl==="no"?"Don’t load together":"Check before loading"}${r.where?` · ${esc(r.where)}`:""}</b><small>${esc(r.why)}</small></span></div>`}
+function cmpHTML(rs,count){
+  if(count<2)return `<div class="cx"><span><b>${count?"Only one class so far":"No DGs marked yet"}</b><small>Add more classes and they’ll be checked against each other.</small></span></div>`;
+  if(!rs.length)return `<div class="cx ok"><span><b>No clashes found</b><small>Nothing on the ADG vehicle chart for these classes. Still check the paperwork.</small></span></div>`;
+  return rs.slice().sort((a,b)=>(a.lvl==="no"?0:1)-(b.lvl==="no"?0:1)).map(cmpRow).join("");
+}
+function drawCompat(){
+  const p=P[cur];if(!p||!$("cmp"))return;const rs=[],all=new Set();
+  const per=p.trailers.map((t,ti)=>{const c=[...new Set(Object.values(t.slots).map(s=>s.cls))];c.forEach(x=>all.add(x));return {t,ti,c}});
+  per.forEach(x=>pairs(x.c).forEach(([a,b,r])=>rs.push({a,b,lvl:r[0],why:r[1],where:p.trailers.length>1?tLabel(x.t,x.ti,p)+" trailer":""})));
+  for(let i=0;i<per.length;i++)for(let j=i+1;j<per.length;j++)per[i].c.forEach(a=>per[j].c.forEach(b=>{
+    if(a===b||per[i].c.includes(b)||per[j].c.includes(a))return;const r=clash(a,b);
+    if(r&&r[0]==="no")rs.push({a,b,lvl:"chk",why:`On different trailers (${tLabel(per[i].t,per[i].ti,p)} and ${tLabel(per[j].t,per[j].ti,p)}). The ADG chart allows this: goods on separate vehicles of a combination count as segregated (check ADG 9.2.3 for exceptions).`,where:"Across trailers"})}));
+  $("cmp").innerHTML=cmpHTML(rs,all.size);
+}
+
+/* quick check screen */
+let ckSel=new Set();
+function drawCheck(){
+  $("ckClasses").innerHTML=DG.map(d=>`<button class="cl" type="button" data-c="${d[0]}" aria-pressed="${ckSel.has(d[0])}">${sign(d[0],58)}<small>${esc(d[1])}</small></button>`).join("");
+  $("ckClasses").querySelectorAll(".cl").forEach(b=>b.onclick=()=>{const c=b.dataset.c;ckSel.has(c)?ckSel.delete(c):ckSel.add(c);b.setAttribute("aria-pressed",ckSel.has(c));drawCheckOut()});
+  drawCheckOut();
+}
+function drawCheckOut(){$("ckOut").innerHTML=cmpHTML(pairs([...ckSel]).map(([a,b,r])=>({a,b,lvl:r[0],why:r[1]})),ckSel.size)}
+
+/* ---------- damage & exceptions log ---------- */
+const LK="xfm-exc";
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){}
+function saveLog(){try{LOG=LOG.slice(0,80);localStorage.setItem(LK,JSON.stringify(LOG));return true}catch(e){return false}}
+const REASONS=["Damaged","Torn bag","No label","Other"];
+let lgDraft={reason:"",photos:[]},lgFrom="vStart",lgFilter="today";
+const stamp=t=>{const d=new Date(t);return fT.format(d).replace(/\s?([ap])\.?m\.?/i,(m,a)=>" "+a.toUpperCase()+"M")+" · "+fD.format(d).replace(",","")};
+const isToday=t=>fISO.format(new Date(t))===fISO.format(new Date());
+function planLabel(id,arrow){const p=P[id];return p?`BNE ${arrow?"→":">"} ${p.dest} #${p.num}`:""}
+function show(v){["vStart","vPlan","vLog","vCheck"].forEach(id=>$(id).hidden=id!==v);window.scrollTo({top:0});if(v==="vStart"){drawRecent();logCount()}}
+function logCount(){}
+function lgMsgSet(t,bad){const m=$("lgMsg");m.textContent=t;m.style.color=bad?"var(--bad)":"var(--ok)";clearTimeout(m._t);if(t)m._t=setTimeout(()=>m.textContent="",6000)}
+function openLog(planId){
+  lgFrom=planId?"vPlan":"vStart";lgDraft={reason:"",photos:[]};$("lgCon").value="";$("lgNote").value="";$("lgMsg").textContent="";
+  const ks=Object.keys(P).sort((a,b)=>(P[b].at||0)-(P[a].at||0)).slice(0,12);
+  $("lgTr").innerHTML=`<option value="">No trailer</option>`+ks.map(k=>`<option value="${esc(k)}">${esc(planLabel(k,true))} · ${esc(fD.format(new Date(P[k].date+"T12:00:00")).replace(",",""))}</option>`).join("");
+  $("lgTr").value=planId||"";drawDraft();drawLog();show("vLog");
+}
+function drawDraft(){
+  const nl=lgDraft.reason==="No label";$("lgConL").textContent=nl?"Consignment number (not needed, no label)":"Consignment number";$("lgCon").placeholder=nl?"Leave blank if you can’t find it":"Con number";
+  $("lgRsn").innerHTML=REASONS.map(r=>`<button class="sd" type="button" data-r="${r}" aria-pressed="${r===lgDraft.reason}">${r}</button>`).join("");
+  $("lgRsn").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{lgDraft.reason=lgDraft.reason===b.dataset.r?"":b.dataset.r;drawDraft()});
+  $("lgThumbs").innerHTML=lgDraft.photos.map((p,i)=>`<span class="th"><img src="${p.d}" alt="Photo ${i+1}"><button type="button" data-x="${i}" aria-label="Remove photo">×</button></span>`).join("");
+  $("lgThumbs").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{lgDraft.photos.splice(+b.dataset.x,1);drawDraft()});
+  $("lgAdd").hidden=lgDraft.photos.length>=3;
+}
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);res({d:c.toDataURL("image/jpeg",.6),w:c.width,h:c.height})};img.onerror=rej;img.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+$("lgFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;try{lgDraft.photos.push(await shrink(f));drawDraft()}catch(err){lgMsgSet("Couldn’t read that photo. Try again.",true)}};
+$("lgSave").onclick=()=>{
+  const con=$("lgCon").value.trim().toUpperCase().slice(0,30),note=$("lgNote").value.trim().slice(0,200),plan=$("lgTr").value;
+  if(!lgDraft.reason)return lgMsgSet("Pick what’s wrong first.",true);
+  if(!con&&lgDraft.reason!=="No label")return lgMsgSet("Add the con number. Only “No label” can go without one.",true);
+  const e={at:Date.now(),con,reason:lgDraft.reason,note,photos:lgDraft.photos,tr:""};
+  emailPreview(e,()=>{lgDraft={reason:"",photos:[]};$("lgCon").value="";$("lgNote").value="";drawDraft();lgMsgSet("")});
+};
+function logShown(){return lgFilter==="today"?LOG.filter(e=>isToday(e.at)):LOG}
+function drawLog(){
+  const L=logShown();
+  $("lgF").querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===lgFilter));
+  $("lgList").innerHTML=L.length?L.map(e=>`<div class="lg"><div class="lgh"><b>${esc(e.con||"No con number")}</b><span class="rtag">${esc(e.reason)}</span><button class="lgdel" type="button" data-del="${e.id}" aria-label="Delete entry">×</button></div><small>${esc(stamp(e.at))}${e.plan?` · ${esc(planLabel(e.plan,true)||e.tr)}`:""}</small>${e.note?`<p>${esc(e.note)}</p>`:""}${e.photos&&e.photos.length?`<div class="thumbs">${e.photos.map((p,i)=>`<img src="${p.d}" alt="Photo ${i+1}" data-big="${e.id}|${i}">`).join("")}</div>`:""}</div>`).join(""):`<div class="empty">${lgFilter==="today"?"Nothing logged today.":"Nothing logged yet."}</div>`;
+  $("lgList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>confirmBox("Delete this entry? Its photos go too.",()=>{LOG=LOG.filter(x=>x.id!==b.dataset.del);saveLog();drawLog()}));
+  $("lgList").querySelectorAll("[data-big]").forEach(im=>im.onclick=()=>{const [id,i]=im.dataset.big.split("|"),e=LOG.find(x=>x.id===id);if(!e)return;const v=document.createElement("div");v.className="viewer";v.innerHTML=`<img src="${e.photos[+i].d}" alt="Photo">`;v.onclick=()=>v.remove();document.body.appendChild(v)});
+  $("lgPdf").disabled=!L.length;$("lgCopy").disabled=!L.length;
+}
+$("lgF").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{lgFilter=b.dataset.f;drawLog()});
+$("lgCopy").onclick=async()=>{
+  const txt=logShown().map(e=>`${stamp(e.at)} | ${e.con||"No con"} | ${e.reason}${e.tr?" | "+e.tr:""}${e.note?" | "+e.note:""}${e.photos.length?` | ${e.photos.length} photo${e.photos.length>1?"s":""}`:""}`).join("\n");
+  const b=$("lgCopy");try{await navigator.clipboard.writeText(txt);b.textContent="Copied ✓"}catch(err){b.textContent="Couldn’t copy"}setTimeout(()=>b.textContent="Copy",2500);
+};
+async function logPdf(list){
+  const JsPDF=await loadJsPDF(),doc=new JsPDF({unit:"mm",format:"a4"});let y=18;
+  doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("XFM Brisbane QLD depot · Damage & exceptions",14,y);y+=6;
+  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text(`${list.length} entr${list.length===1?"y":"ies"} · exported ${stamp(Date.now())}`,14,y);y+=4;doc.setDrawColor(0);doc.line(14,y,196,y);y+=8;
+  for(const e of list){
+    const ph=e.photos||[],nl=e.note?doc.splitTextToSize(e.note,180):[];
+    if(y+14+nl.length*5+(ph.length?48:0)>285){doc.addPage();y=18}
+    doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text(`${e.con||"No con number"} — ${e.reason}`,14,y);y+=5;
+    doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.text(`${stamp(e.at)}${e.tr?" · "+e.tr:""}`,14,y);y+=5;
+    if(nl.length){doc.text(nl,14,y);y+=nl.length*5}
+    let x=14;for(const p of ph){const h=44,w=Math.min(58,h*p.w/p.h);doc.addImage(p.d,"JPEG",x,y,w,h);x+=w+4}
+    if(ph.length)y+=47;
+    doc.setDrawColor(200);doc.line(14,y,196,y);y+=7;
+  }
+  return doc.output("blob");
+}
+$("lgPdf").onclick=async()=>{
+  const b=$("lgPdf"),lbl=b.innerHTML,L=logShown();if(b.disabled||!L.length)return;
+  b.disabled=true;b.innerHTML=`<span class="spin"></span>Making…`;
+  try{
+    const blob=await logPdf(L),name=`XFM-damage-log_${fISO.format(new Date())}${lgFilter==="all"?"_all":""}.pdf`;
+    if(dlCap){try{await dlCap.save({filename:name,data:blob});lgMsgSet("PDF saved.")}catch(e){lgMsgSet(e&&e.code==="declined"?"Download cancelled.":"Couldn’t save the PDF here. Try again.",!(e&&e.code==="declined"))}}
+    else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);lgMsgSet("PDF downloaded.")}
+  }catch(e){lgMsgSet("Couldn’t make the PDF. Check your connection and try again.",true)}
+  b.disabled=false;b.innerHTML=lbl;
+};
+
+/* ---------- navigation for the new screens ---------- */
+$("goCheck").onclick=()=>{drawCheck();show("vCheck")};
+$("ckBack").onclick=()=>show("vStart");
+$("ckClr").onclick=()=>{ckSel=new Set();drawCheck()};
+/* damage report: email preview (demo, sending not set up yet) */
+function emailPreview(e,done){
+  const name=`XFM-damage_${(e.con||"no-con").replace(/[^A-Z0-9-]/gi,"")}_${fISO.format(new Date(e.at))}.pdf`;
+  const L="display:inline-block;min-width:76px;color:var(--muted);font-weight:700";
+  const w=document.createElement("div");w.className="sheet";
+  w.innerHTML=`<div class="pick" role="dialog" aria-modal="true" aria-labelledby="emT"><h3 id="emT">Email to office</h3><div class="sub"><b style="color:var(--warn)">Demo only.</b> Email isn’t set up yet, so nothing has been sent.</div>
+    <div style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5"><div><span style="${L}">To</span>Brisbane office</div><div><span style="${L}">Subject</span>Damage report · ${e.con?esc(e.con)+" · ":""}${esc(e.reason)}</div><div><span style="${L}">Attached</span>${esc(name)}</div><p style="margin:8px 0 0">Damage report from the Brisbane QLD depot, ${esc(stamp(e.at))}.${e.note?" "+esc(e.note):""}${e.photos.length?` ${e.photos.length} photo${e.photos.length>1?"s":""} in the PDF.`:""}</p></div>
+    <div class="pbtns"><button class="no" id="emPdf" type="button">See the PDF</button><button class="ok" id="emOk" type="button">Done</button></div></div>`;
+  document.body.appendChild(w);
+  const close=()=>{w.remove();done&&done()};w.onclick=ev=>{if(ev.target===w)w.remove()};
+  w.querySelector("#emOk").onclick=close;
+  w.querySelector("#emPdf").onclick=async()=>{const b=w.querySelector("#emPdf");b.disabled=true;b.textContent="Making…";
+    try{const blob=await logPdf([e]);if(dlCap){try{await dlCap.save({filename:name,data:blob})}catch(err){}}else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}b.textContent="See the PDF"}
+    catch(err){b.textContent="Couldn’t make the PDF"}b.disabled=false};
+}
+/* secret way in: hold the clock for 1.5 seconds */
+(function(){const c=document.querySelector(".clock");if(!c)return;let t;c.style.userSelect=c.style.webkitUserSelect="none";c.style.webkitTouchCallout="none";
+  const go=()=>{clearTimeout(t);t=setTimeout(()=>{try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}openLog("")},1500)},stop=()=>clearTimeout(t);
+  c.addEventListener("pointerdown",go);["pointerup","pointerleave","pointercancel"].forEach(ev=>c.addEventListener(ev,stop));c.addEventListener("contextmenu",ev=>ev.preventDefault())})();
+$("lgBack").onclick=()=>{if(lgFrom==="vPlan"&&cur&&P[cur]){show("vPlan");drawPlan()}else show("vStart")};
+$("back").onclick=()=>{cur=null;show("vStart")};
+logCount();
+
 /* ---------- view mode from screen size ---------- */
 (function(){function apply(){document.documentElement.classList.toggle("desk",innerWidth>=900)}apply();addEventListener("resize",apply)})();
 drawRecent();
+if(location.hash==="#check"){drawCheck();show("vCheck")}
 </script>
 </body>
 </html>
